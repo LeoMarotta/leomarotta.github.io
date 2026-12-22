@@ -4,7 +4,9 @@ export type Lang = 'pt' | 'en';
 export type Text = Record<Lang, string>;
 
 export interface Job {
-  company: Text;
+  /** O trabalho em si, usado como título. A empresa vem como detalhe. */
+  title: Text;
+  company: string;
   role: Text;
   place: Text;
   /** Meses no formato AAAA-MM. Sem `end`, o trabalho é o atual. */
@@ -35,23 +37,13 @@ export const UI = {
   projects: { pt: 'Projetos', en: 'Projects' },
   contact: { pt: 'Contato', en: 'Contact' },
   role: {
-    pt: 'Engenheiro de software back-end em São Paulo. Trabalho com Java e PL/SQL na B3, a bolsa de valores do Brasil.',
-    en: 'Back-end software engineer in São Paulo. I work with Java and PL/SQL at B3, the Brazilian stock exchange.',
+    pt: 'Engenheiro de software back-end em São Paulo. Trabalho com regras de negócio, bancos de dados, integrações e nuvem, da modelagem ao sistema em produção.',
+    en: 'Back-end software engineer in São Paulo. I work with business rules, databases, integrations and the cloud, from data modeling to systems in production.',
   },
-  before: { pt: 'Tempo de execução de uma procedure Oracle', en: 'Running time of an Oracle procedure' },
-  after: { pt: 'Depois de otimizada', en: 'After optimization' },
-  scale: {
-    pt: 'Barras em escala. Até 95% menos tempo, no melhor caso entre as procedures que otimizei.',
-    en: 'Bars drawn to scale. Up to 95% less time, in the best case among the procedures I optimized.',
-  },
-  workTitle: { pt: 'Onde trabalhei', en: 'Where I have worked' },
+  workTitle: { pt: 'No que já trabalhei', en: 'What I have worked on' },
   pick: {
     pt: 'Escolha uma ferramenta para marcar onde ela foi usada.',
     en: 'Pick a tool to mark where it was used.',
-  },
-  bars: {
-    pt: 'As barras mostram quando cada trabalho aconteceu.',
-    en: 'The bars show when each job took place.',
   },
   now: { pt: 'hoje', en: 'now' },
   code: { pt: 'Ver o código', en: 'See the code' },
@@ -59,19 +51,22 @@ export const UI = {
 
 export const JOBS: Job[] = [
   {
-    company: { pt: 'B3', en: 'B3, Brazilian stock exchange' },
+    title: { pt: 'Registro de crédito', en: 'Credit registration' },
+    company: 'B3',
     role: { pt: 'Analista de Engenharia de Software', en: 'Software Engineering Analyst' },
     place: { pt: 'São Paulo, híbrido', en: 'São Paulo, hybrid' },
     start: '2026-07',
     tasks: [
-      { pt: 'Desenvolvo back-end em Java para uma plataforma de registro de instrumentos de crédito.', en: 'I develop Java back-end features for a platform that registers credit instruments.' },
-      { pt: 'Escrevo e otimizo procedures PL/SQL em um banco Oracle de alta volumetria, com controle de unicidade e concorrência.', en: 'I write and optimize PL/SQL procedures on a high-volume Oracle database, with uniqueness and concurrency control.' },
+      { pt: 'Desenvolvo em Java as regras de uma plataforma de registro de instrumentos de crédito.', en: 'I develop the business rules, in Java, of a platform that registers credit instruments.' },
+      { pt: 'Cuido da camada de dados em Oracle, com controle de unicidade e concorrência em alto volume.', en: 'I take care of the Oracle data layer, with uniqueness and concurrency control at high volume.' },
       { pt: 'Investigo incidentes de produção e implemento requisitos regulatórios do Banco Central.', en: 'I investigate production incidents and implement Central Bank of Brazil requirements.' },
+      { pt: 'Colaboro com ambientes internos de agentes de IA.', en: 'I collaborate on internal AI agent environments.' },
     ],
     tools: ['Java', 'PL/SQL', 'Oracle'],
   },
   {
-    company: same('Augen Engenharia'),
+    title: { pt: 'Sistema de precificação', en: 'Pricing system' },
+    company: 'Augen Engenharia',
     role: { pt: 'Desenvolvedor back-end e DevOps', en: 'Back-end and DevOps developer' },
     place: { pt: 'Remoto', en: 'Remote' },
     start: '2025-09',
@@ -84,7 +79,8 @@ export const JOBS: Job[] = [
     tools: ['PHP', 'Laravel', 'PostgreSQL', 'AWS'],
   },
   {
-    company: same('Augen Engenharia'),
+    title: { pt: 'Mensagens de dispositivos IoT', en: 'IoT device messages' },
+    company: 'Augen Engenharia',
     role: { pt: 'Estágio em back-end', en: 'Back-end intern' },
     place: { pt: 'Remoto', en: 'Remote' },
     start: '2025-01',
@@ -97,7 +93,8 @@ export const JOBS: Job[] = [
     tools: ['Python', 'PHP', 'Laravel', 'AWS', 'Docker'],
   },
   {
-    company: { pt: 'Hub de Inovação em IA, UFPel', en: 'AI Innovation Hub, UFPel' },
+    title: { pt: 'Pesquisa em linguagem natural', en: 'Natural language research' },
+    company: 'Hub de Inovação em IA, UFPel',
     role: { pt: 'Pesquisa voluntária', en: 'Volunteer research' },
     place: { pt: 'Pelotas', en: 'Pelotas, Brazil' },
     start: '2024-07',
@@ -109,7 +106,8 @@ export const JOBS: Job[] = [
     tools: ['RAG', 'NLP'],
   },
   {
-    company: same('Mertins Tecnologias'),
+    title: { pt: 'Aplicações em Java', en: 'Java applications' },
+    company: 'Mertins Tecnologias',
     role: { pt: 'Estágio em desenvolvimento Java', en: 'Java development intern' },
     place: { pt: 'Remoto', en: 'Remote' },
     start: '2023-11',
@@ -159,9 +157,5 @@ export const FACTS: { title: Text; text: Text }[] = [
       pt: 'Português nativo e inglês fluente. Espanhol e francês básicos.',
       en: 'Native Portuguese and fluent English. Basic Spanish and French.',
     },
-  },
-  {
-    title: { pt: 'Em projetos pessoais', en: 'In personal projects' },
-    text: { pt: 'Spring, Angular, Kubernetes e Terraform.', en: 'Spring, Angular, Kubernetes and Terraform.' },
   },
 ];

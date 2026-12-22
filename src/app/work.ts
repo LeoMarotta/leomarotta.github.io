@@ -1,7 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { JOBS, PROJECTS, TOOLS, Text, UI } from './content';
 import { PageState } from './state';
-import { buildTimeline } from './timeline';
 import { ToolList } from './tool-list';
 
 @Component({
@@ -24,19 +23,11 @@ import { ToolList } from './tool-list';
         </div>
       </div>
 
-      <div class="years" aria-hidden="true">
-        @for (mark of timeline.years; track mark.year) {
-          <span [style.left.%]="mark.left">{{ mark.year }}</span>
-        }
-      </div>
       @for (job of jobs; track job.start) {
-        <article [class.hit]="state.tool() && state.uses(job.tools)" [class.off]="state.tool() && !state.uses(job.tools)">
-          <div class="span" aria-hidden="true">
-            <i [style.left.%]="timeline.bars[$index].left" [style.width.%]="timeline.bars[$index].width"></i>
-          </div>
+        <article [id]="job.start" [class.off]="state.tool() && !state.uses(job.tools)">
           <div>
-            <h3>{{ state.t(job.company) }}</h3>
-            <p>{{ state.t(job.role) }}</p>
+            <h3>{{ state.t(job.title) }}</h3>
+            <p>{{ state.t(job.role) }}, {{ job.company }}</p>
             <p class="meta">{{ month(job.start) }} – {{ job.end ? month(job.end) : state.t(ui.now) }}<br />{{ state.t(job.place) }}</p>
           </div>
           <div>
@@ -57,11 +48,10 @@ export class Work {
   protected readonly ui = UI;
   protected readonly jobs = JOBS;
   protected readonly tools = TOOLS;
-  protected readonly timeline = buildTimeline(JOBS);
 
   protected readonly summary = computed(() => {
     const tool = this.state.tool();
-    if (!tool) return this.state.t(UI.bars);
+    if (!tool) return '';
     const jobs = JOBS.filter((job) => job.tools.includes(tool)).length;
     const projects = PROJECTS.filter((project) => project.tools.includes(tool)).length;
     const count = (n: number, one: Text, many: Text) => (n ? [`${n} ${this.state.t(n === 1 ? one : many)}`] : []);

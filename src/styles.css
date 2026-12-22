@@ -15,17 +15,19 @@ header a,header button{display:inline-flex;align-items:center;min-height:44px;te
 header a:hover,header button:hover{background:none;text-decoration:underline}
 
 
-/* Abertura: duas barras na mesma escala */
+/* Abertura: a carreira em uma única escala de tempo */
 .opening{padding-top:clamp(20px,5vh,56px)}
 .opening h1{margin:0;font-size:clamp(44px,9vw,112px);line-height:.98;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
 .opening .role{margin:22px 0 0;font-size:clamp(21px,2.3vw,29px);line-height:1.35;max-width:32em;text-wrap:pretty}
-.scale{margin:clamp(32px,7vh,72px) 0 0}
-.scale div{display:flex;align-items:center;gap:16px}
-.scale i{flex:none;height:clamp(64px,13vh,120px)}
-.scale .before{background:var(--ink);color:var(--bg);padding:14px 20px;min-height:clamp(64px,13vh,120px);align-items:flex-end;font-size:clamp(19px,2vw,24px);line-height:1.25}
-.scale .after i{width:5%;background:var(--mark)}
-.scale .after span{font-size:clamp(24px,3.6vw,44px);font-weight:800;line-height:1.1;letter-spacing:-.01em}
-.scale figcaption{margin-top:12px;color:var(--soft)}
+.map{margin-top:clamp(30px,6vh,64px)}
+.years{position:relative;height:28px;margin-left:calc(33.333% + 16px);color:var(--soft);font-size:16px}
+.years span{position:absolute;padding-left:6px;border-left:1px solid var(--line);line-height:28px}
+.map a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 48px;align-items:center;min-height:clamp(48px,7.2vh,64px);border-top:1px solid var(--line);text-decoration:none;font-size:clamp(20px,1.9vw,24px);font-weight:700;line-height:1.2}
+.map a:last-child{border-bottom:1px solid var(--line)}
+.map a:hover{background:none}
+.track{position:relative;height:clamp(22px,3.4vh,30px)}
+.track i{position:absolute;inset-block:0;background:var(--ink)}
+.map a:hover i,.map a:focus-visible i{background:var(--mark)}
 
 h2{font-size:clamp(34px,4.4vw,54px);line-height:1.05;letter-spacing:-.015em;font-weight:800;margin:0;text-wrap:balance}
 h2+*{margin-top:0}
@@ -40,13 +42,7 @@ section{padding-block:clamp(40px,7vw,88px)}
 #tools button[aria-pressed=true] span{background:var(--mark);box-shadow:none;font-weight:700}
 #count{margin:6px 0 0;color:var(--soft);min-height:1.5em}
 
-/* A linha que separa os trabalhos é a própria escala de tempo */
-.years{position:relative;height:28px;color:var(--soft);font-size:16px}
-.years span{position:absolute;padding-left:6px;border-left:1px solid var(--line);line-height:28px}
 article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 48px;padding-bottom:44px}
-.span{grid-column:1/-1;height:9px;position:relative;margin-bottom:16px}
-.span::before{content:"";position:absolute;inset:4px 0 auto;height:1px;background:var(--line)}
-.span i{position:absolute;top:0;height:9px;background:var(--ink);min-width:6px}
 article h3{margin:0;font-size:28px;line-height:1.15;font-weight:800}
 article p{margin:0}
 article .meta{color:var(--soft)}
@@ -56,16 +52,14 @@ article .used span{white-space:nowrap}
 mark{background:var(--mark);color:inherit;padding:0 .18em;}
 article.off{color:#6b7176}
 article.off .meta{color:inherit}
-article.off .span i{background:#a9afb3}
-article.hit .span i{background:var(--mark);box-shadow:0 0 0 1.5px var(--ink)}
 
-#projects article{border-top:1px solid var(--ink);padding-top:22px}
+article{border-top:1px solid var(--ink);padding-top:22px;scroll-margin-top:8px}
 #projects h2{margin-bottom:36px}
 #projects .code{margin-top:8px}
 #projects .big{font-size:23px;line-height:1.4;max-width:32em}
 article .path{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:16px;font-weight:500}
 .path span:not(:last-child)::after{content:"";display:inline-block;width:34px;height:6px;margin:0 10px 3px;background:linear-gradient(var(--ink),var(--ink)) 0 50%/100% 1.5px no-repeat}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px;border-top:1px solid var(--ink);padding-top:22px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px;border-top:1px solid var(--ink);padding-top:22px}
 .facts h3{margin:0 0 4px;font-size:23px;line-height:1.2}
 .facts p{margin:0}
 
@@ -80,6 +74,9 @@ footer p a{display:inline-flex;align-items:center;min-height:44px}
   .lead,article,.facts{grid-template-columns:minmax(0,1fr)}
 
   article .meta{margin-bottom:8px}
+  .years{margin-left:0}
+  .map a{grid-template-columns:minmax(0,1fr);padding-block:10px 14px}
+  .track{height:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 header #lang{margin-left:auto}

@@ -19,9 +19,9 @@ describe('App', () => {
 
   it('troca o idioma da página inteira', async () => {
     const { root, click } = await render();
-    expect(root.querySelector('#work h2')?.textContent).toBe('Onde trabalhei');
+    expect(root.querySelector('#work h2')?.textContent).toBe('No que já trabalhei');
     await click(root.querySelector<HTMLElement>('#lang')!);
-    expect(root.querySelector('#work h2')?.textContent).toBe('Where I have worked');
+    expect(root.querySelector('#work h2')?.textContent).toBe('What I have worked on');
     expect(document.documentElement.lang).toBe('en');
   });
 
@@ -29,7 +29,7 @@ describe('App', () => {
     const { root, click } = await render();
     const python = [...root.querySelectorAll<HTMLElement>('#tools button')].find((b) => b.textContent?.trim() === 'Python')!;
     await click(python);
-    expect(root.querySelectorAll('article.hit').length).toBe(1);
+    expect(root.querySelectorAll('#work article:not(.off)').length).toBe(1);
     expect(root.querySelectorAll('mark').length).toBe(3);
     expect(root.querySelector('#count')?.textContent).toBe('Python aparece em 1 trabalho e 2 projetos.');
     const aws = [...root.querySelectorAll<HTMLElement>('#tools button')].find((b) => b.textContent?.trim() === 'AWS')!;
@@ -37,6 +37,16 @@ describe('App', () => {
     expect(root.querySelector('#count')?.textContent).toBe('AWS aparece em 2 trabalhos.');
     await click(aws);
     expect(root.querySelectorAll('mark, article.off').length).toBe(0);
+  });
+
+  it('liga cada barra da abertura ao trabalho correspondente', async () => {
+    const { root } = await render();
+    const links = [...root.querySelectorAll('.map a')];
+    expect(links.length).toBe(JOBS.length);
+    for (const link of links) {
+      const article = root.querySelector(`[id="${link.getAttribute('href')!.slice(1)}"]`);
+      expect(article?.querySelector('h3')?.textContent).toBe(link.firstElementChild?.textContent);
+    }
   });
 
   it('só oferece ferramentas usadas em algum lugar', () => {
