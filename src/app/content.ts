@@ -7,8 +7,8 @@ export interface Job {
   /** Área do trabalho, usada no mapa da abertura. */
   field: Text;
   company: string;
-  /** O que a empresa faz, quando o nome não diz. */
-  about?: Text;
+  /** O que a empresa faz, em uma frase. */
+  about: Text;
   role: Text;
   place: Text;
   /** Meses no formato AAAA-MM. Sem `end`, o trabalho é o atual. */
@@ -31,11 +31,11 @@ const same = (text: string): Text => ({ pt: text, en: text });
 export const TOOLS = [
   'Java', 'PL/SQL', 'Oracle', 'Python', 'PHP', 'Laravel',
   'PostgreSQL', 'AWS', 'Docker', 'React', 'PyTorch', 'NLP',
-  'LLM', 'Agentes de IA', 'IoT',
+  'LLM', 'Orquestração de agentes', 'MCP', 'IoT',
 ];
 
 /** Ferramentas cujo nome muda em inglês. */
-export const TOOLS_EN: Record<string, string> = { 'Agentes de IA': 'AI agents' };
+export const TOOLS_EN: Record<string, string> = { 'Orquestração de agentes': 'Agent orchestration' };
 
 export const UI = {
   otherLang: { pt: 'English', en: 'Português' },
@@ -59,6 +59,10 @@ export const JOBS: Job[] = [
   {
     field: { pt: 'Mercado financeiro', en: 'Financial market' },
     company: 'B3',
+    about: {
+      pt: 'Opera a infraestrutura do mercado financeiro brasileiro.',
+      en: 'Runs the infrastructure of the Brazilian financial market.',
+    },
     role: { pt: 'Analista de Engenharia de Software', en: 'Software Engineering Analyst' },
     place: { pt: 'São Paulo, híbrido', en: 'São Paulo, hybrid' },
     start: '2026-07',
@@ -66,16 +70,16 @@ export const JOBS: Job[] = [
       { pt: 'Desenvolvo em Java as regras de uma plataforma de registro de instrumentos de crédito.', en: 'I develop the business rules, in Java, of a platform that registers credit instruments.' },
       { pt: 'Cuido da camada de dados em Oracle, com controle de unicidade e concorrência em alto volume.', en: 'I take care of the Oracle data layer, with uniqueness and concurrency control at high volume.' },
       { pt: 'Investigo incidentes de produção e implemento requisitos regulatórios do Banco Central.', en: 'I investigate production incidents and implement Central Bank of Brazil requirements.' },
-      { pt: 'Participo da criação e da configuração de ambientes internos de agentes de IA.', en: 'I help build and configure internal AI agent environments.' },
+      { pt: 'Participo da criação e da configuração de ambientes internos de agentes de IA, com ferramentas conectadas por MCP.', en: 'I help build and configure internal AI agent environments, with tools connected through MCP.' },
     ],
-    tools: ['Java', 'PL/SQL', 'Oracle', 'Agentes de IA'],
+    tools: ['Java', 'PL/SQL', 'Oracle', 'Orquestração de agentes', 'MCP'],
   },
   {
     field: { pt: 'IoT para tratamento de água', en: 'IoT for water treatment' },
     company: 'Augen Engenharia',
     about: {
-      pt: 'Automatiza o tratamento de água com sensores e software. Comprada pela Biosolvit em 2024.',
-      en: 'Automates water treatment with sensors and software. Acquired by Biosolvit in 2024.',
+      pt: 'Automatiza o tratamento de água com sensores e software.',
+      en: 'Automates water treatment with sensors and software.',
     },
     role: {
       pt: 'Desenvolvedor back-end e DevOps, estagiário até setembro de 2025',
@@ -95,6 +99,10 @@ export const JOBS: Job[] = [
   {
     field: { pt: 'Pesquisa em linguagem natural', en: 'Natural language research' },
     company: 'Hub de Inovação em IA, UFPel',
+    about: {
+      pt: 'Aproxima a universidade de empresas que trabalham com inteligência artificial.',
+      en: 'Connects the university with companies working on artificial intelligence.',
+    },
     role: { pt: 'Pesquisa voluntária', en: 'Volunteer research' },
     place: { pt: 'Pelotas', en: 'Pelotas, Brazil' },
     start: '2024-07',
@@ -108,12 +116,16 @@ export const JOBS: Job[] = [
   {
     field: { pt: 'Aplicações em Java', en: 'Java applications' },
     company: 'Mertins Tecnologias',
+    about: {
+      pt: 'Desenvolve sistemas em Java com um framework próprio.',
+      en: 'Develops Java systems with its own framework.',
+    },
     role: { pt: 'Estágio em desenvolvimento Java', en: 'Java development intern' },
     place: { pt: 'Remoto', en: 'Remote' },
     start: '2023-11',
     end: '2025-01',
     tasks: [
-      { pt: 'Desenvolvi e mantive aplicações full-stack em Java com um framework próprio da empresa.', en: 'Developed and maintained full-stack Java applications with an in-house framework.' },
+      { pt: 'Desenvolvi e mantive aplicações full-stack, da interface ao banco PostgreSQL.', en: 'Developed and maintained full-stack applications, from the interface to the PostgreSQL database.' },
       { pt: 'Corrigi falhas, atendi a pedidos de usuários e mantive a documentação técnica.', en: 'Fixed bugs, handled user requests and maintained the technical documentation.' },
     ],
     tools: ['Java', 'PostgreSQL'],

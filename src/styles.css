@@ -46,7 +46,9 @@ article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 4
 article h3{margin:0;font-size:28px;line-height:1.15;font-weight:800}
 article p{margin:0}
 article .meta{color:var(--soft)}
-article .about{margin-top:10px;max-width:24em}
+article .about{color:var(--soft);max-width:24em}
+article.off .about{color:inherit}
+article .role{margin-top:10px;font-weight:700}
 article ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;max-width:38em}
 article .used{margin-top:14px;font-weight:700}
 article .used span{white-space:nowrap}

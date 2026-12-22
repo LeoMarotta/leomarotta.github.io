@@ -27,11 +27,9 @@ import { ToolList } from './tool-list';
         <article [id]="job.start" [class.off]="state.tool() && !state.uses(job.tools)">
           <div>
             <h3>{{ job.company }}</h3>
-            <p>{{ state.t(job.role) }}</p>
+            <p class="about">{{ state.t(job.about) }}</p>
+            <p class="role">{{ state.t(job.role) }}</p>
             <p class="meta">{{ month(job.start) }} – {{ job.end ? month(job.end) : state.t(ui.now) }}<br />{{ state.t(job.place) }}</p>
-            @if (job.about) {
-              <p class="about">{{ state.t(job.about) }}</p>
-            }
           </div>
           <div>
             <ul>
