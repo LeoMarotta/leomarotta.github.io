@@ -15,7 +15,7 @@ import { ToolList } from './tool-list';
           <div id="tools">
             @for (tool of tools; track tool) {
               <button type="button" [attr.aria-pressed]="tool === state.tool()" (click)="state.toggleTool(tool)">
-                <span>{{ tool }}</span>
+                <span>{{ state.toolName(tool) }}</span>
               </button>
             }
           </div>
@@ -29,6 +29,9 @@ import { ToolList } from './tool-list';
             <h3>{{ job.company }}</h3>
             <p>{{ state.t(job.role) }}</p>
             <p class="meta">{{ month(job.start) }} – {{ job.end ? month(job.end) : state.t(ui.now) }}<br />{{ state.t(job.place) }}</p>
+            @if (job.about) {
+              <p class="about">{{ state.t(job.about) }}</p>
+            }
           </div>
           <div>
             <ul>
@@ -59,7 +62,7 @@ export class Work {
       ...count(jobs, { pt: 'trabalho', en: 'job' }, { pt: 'trabalhos', en: 'jobs' }),
       ...count(projects, { pt: 'projeto', en: 'project' }, { pt: 'projetos', en: 'projects' }),
     ];
-    return `${tool} ${this.state.t({ pt: 'aparece em', en: 'appears in' })} ${places.join(this.state.t({ pt: ' e ', en: ' and ' }))}.`;
+    return `${this.state.toolName(tool)} ${this.state.t({ pt: 'aparece em', en: 'appears in' })} ${places.join(this.state.t({ pt: ' e ', en: ' and ' }))}.`;
   });
 
   private readonly format = computed(

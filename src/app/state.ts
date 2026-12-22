@@ -1,5 +1,5 @@
 import { DOCUMENT, Injectable, effect, inject, signal } from '@angular/core';
-import { Lang, Text } from './content';
+import { Lang, TOOLS_EN, Text } from './content';
 
 const KEY = 'lang';
 
@@ -27,6 +27,10 @@ export class PageState {
 
   t(text: Text): string {
     return text[this.lang()];
+  }
+
+  toolName(tool: string): string {
+    return this.lang() === 'en' ? (TOOLS_EN[tool] ?? tool) : tool;
   }
 
   switchLang(): void {

@@ -7,6 +7,8 @@ export interface Job {
   /** Área do trabalho, usada no mapa da abertura. */
   field: Text;
   company: string;
+  /** O que a empresa faz, quando o nome não diz. */
+  about?: Text;
   role: Text;
   place: Text;
   /** Meses no formato AAAA-MM. Sem `end`, o trabalho é o atual. */
@@ -29,7 +31,11 @@ const same = (text: string): Text => ({ pt: text, en: text });
 export const TOOLS = [
   'Java', 'PL/SQL', 'Oracle', 'Python', 'PHP', 'Laravel',
   'PostgreSQL', 'AWS', 'Docker', 'React', 'PyTorch', 'NLP',
+  'LLM', 'Agentes de IA', 'IoT',
 ];
+
+/** Ferramentas cujo nome muda em inglês. */
+export const TOOLS_EN: Record<string, string> = { 'Agentes de IA': 'AI agents' };
 
 export const UI = {
   otherLang: { pt: 'English', en: 'Português' },
@@ -62,11 +68,15 @@ export const JOBS: Job[] = [
       { pt: 'Investigo incidentes de produção e implemento requisitos regulatórios do Banco Central.', en: 'I investigate production incidents and implement Central Bank of Brazil requirements.' },
       { pt: 'Colaboro com ambientes internos de agentes de IA.', en: 'I collaborate on internal AI agent environments.' },
     ],
-    tools: ['Java', 'PL/SQL', 'Oracle'],
+    tools: ['Java', 'PL/SQL', 'Oracle', 'Agentes de IA'],
   },
   {
     field: { pt: 'IoT para tratamento de água', en: 'IoT for water treatment' },
     company: 'Augen Engenharia',
+    about: {
+      pt: 'Automatiza o tratamento de água com sensores e software. Comprada pela Biosolvit em 2024.',
+      en: 'Automates water treatment with sensors and software. Acquired by Biosolvit in 2024.',
+    },
     role: {
       pt: 'Desenvolvedor back-end e DevOps, estagiário até setembro de 2025',
       en: 'Back-end and DevOps developer, intern until September 2025',
@@ -80,7 +90,7 @@ export const JOBS: Job[] = [
       { pt: 'Reforcei a segurança da nuvem com políticas de acesso, VPN e redes VPC, e analisei custos.', en: 'Strengthened cloud security with access policies, VPN and VPC networking, and analyzed costs.' },
       { pt: 'Também criei um sistema de precificação, da modelagem do banco à produção.', en: 'Also built a pricing system, from database modeling to production.' },
     ],
-    tools: ['Python', 'PHP', 'Laravel', 'PostgreSQL', 'AWS', 'Docker'],
+    tools: ['Python', 'PHP', 'Laravel', 'PostgreSQL', 'AWS', 'Docker', 'IoT'],
   },
   {
     field: { pt: 'Pesquisa em linguagem natural', en: 'Natural language research' },
@@ -93,7 +103,7 @@ export const JOBS: Job[] = [
       { pt: 'Colaborei em sistemas RAG, chatbots com modelos de linguagem e tarefas de processamento de linguagem natural.', en: 'Contributed to RAG systems, chatbots built on language models and natural language processing tasks.' },
       { pt: 'Anotei conjuntos de dados e escrevi relatórios técnicos.', en: 'Annotated datasets and wrote technical reports.' },
     ],
-    tools: ['RAG', 'NLP'],
+    tools: ['LLM', 'RAG', 'NLP'],
   },
   {
     field: { pt: 'Aplicações em Java', en: 'Java applications' },

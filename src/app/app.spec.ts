@@ -23,6 +23,7 @@ describe('App', () => {
     await click(root.querySelector<HTMLElement>('#lang')!);
     expect(root.querySelector('#work h2')?.textContent).toBe('What I have worked on');
     expect(document.documentElement.lang).toBe('en');
+    expect(root.querySelector('#tools')?.textContent).toContain('AI agents');
   });
 
   it('marca onde a ferramenta foi usada e desmarca no segundo clique', async () => {

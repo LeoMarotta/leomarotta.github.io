@@ -4,7 +4,7 @@ import { PageState } from './state';
 @Component({
   selector: 'app-tool-list',
   template: `<p class="used">
-    @for (tool of tools(); track tool) {<span>@if (tool === state.tool()) {<mark>{{ tool }}</mark>} @else {{{ tool }}}</span>{{ $last ? '' : ', ' }}}
+    @for (tool of tools(); track tool) {<span>@if (tool === state.tool()) {<mark>{{ state.toolName(tool) }}</mark>} @else {{{ state.toolName(tool) }}}</span>{{ $last ? '' : ', ' }}}
   </p>`,
 })
 export class ToolList {
