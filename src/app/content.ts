@@ -66,7 +66,7 @@ export const JOBS: Job[] = [
       { pt: 'Desenvolvo em Java as regras de uma plataforma de registro de instrumentos de crédito.', en: 'I develop the business rules, in Java, of a platform that registers credit instruments.' },
       { pt: 'Cuido da camada de dados em Oracle, com controle de unicidade e concorrência em alto volume.', en: 'I take care of the Oracle data layer, with uniqueness and concurrency control at high volume.' },
       { pt: 'Investigo incidentes de produção e implemento requisitos regulatórios do Banco Central.', en: 'I investigate production incidents and implement Central Bank of Brazil requirements.' },
-      { pt: 'Colaboro com ambientes internos de agentes de IA.', en: 'I collaborate on internal AI agent environments.' },
+      { pt: 'Participo da criação e da configuração de ambientes internos de agentes de IA.', en: 'I help build and configure internal AI agent environments.' },
     ],
     tools: ['Java', 'PL/SQL', 'Oracle', 'Agentes de IA'],
   },
