@@ -1,4 +1,4 @@
-:root{color-scheme:light;--bg:#fff;--ink:#17191b;--soft:#5b6166;--line:#cfd3d6;--mark:#ffe04a}
+:root{color-scheme:light;--bg:#ffffff;--ink:#14211b;--soft:#54625a;--off:#66736c;--line:#cbd5cf;--mark:#bfe6cb;--hero:#14432f;--on-hero:#f4f8f3}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.5 "Alegreya Sans","Gill Sans","Segoe UI",sans-serif;overflow-x:clip}
@@ -7,8 +7,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.5 "Alegreya 
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
 a:hover{background:var(--mark)}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-::selection{background:var(--mark)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+::selection{background:var(--mark);color:var(--ink)}
 
 header .in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-block:18px}
 header a,header button{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
@@ -16,7 +16,7 @@ header a:hover,header button:hover{background:none;text-decoration:underline}
 
 
 /* Abertura */
-.opening{background:var(--mark);min-height:calc(100svh - 170px);display:flex;align-items:center;padding-block:clamp(28px,7vh,84px)}
+.opening{background:var(--hero);color:var(--on-hero);min-height:calc(100svh - 170px);display:flex;align-items:center;padding-block:clamp(28px,7vh,84px)}
 .opening .in{width:100%}
 .opening h1,.opening .statement{margin:0;font-size:clamp(40px,7.4vw,100px);line-height:1.02;font-weight:800;letter-spacing:-.022em}
 .opening .statement{margin-top:.28em;max-width:14em;font-weight:400;text-wrap:pretty}
@@ -46,7 +46,7 @@ article ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;max-width:38e
 article .used{margin-top:14px;font-weight:700}
 article .used span{white-space:nowrap}
 mark{background:var(--mark);color:inherit;padding:0 .18em;}
-article.off{color:#6b7176}
+article.off{color:var(--off)}
 article.off .meta{color:inherit}
 
 article{border-top:1px solid var(--ink);padding-top:22px}
@@ -58,10 +58,10 @@ article .path{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:16px;font-weight:
 .facts h3{margin:0 0 4px;font-size:23px;line-height:1.2}
 .facts p{margin:0}
 
-footer{background:var(--mark)}
+footer{background:var(--hero);color:var(--on-hero)}
 footer .in{padding-block:clamp(44px,7vw,84px)}
 footer .mail{display:inline-block;font-size:clamp(25px,5.4vw,68px);font-weight:800;letter-spacing:-.02em;line-height:1.1;text-decoration-thickness:2px}
-footer a:hover{background:var(--ink);color:var(--mark)}
+footer a:hover{background:var(--on-hero);color:var(--hero)}
 footer p{display:flex;flex-wrap:wrap;gap:4px 28px;margin:26px 0 0}
 footer p a{display:inline-flex;align-items:center;min-height:44px}
 
