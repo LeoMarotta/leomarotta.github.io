@@ -4,8 +4,6 @@ export type Lang = 'pt' | 'en';
 export type Text = Record<Lang, string>;
 
 export interface Job {
-  /** Área do trabalho, usada no mapa da abertura. */
-  field: Text;
   company: string;
   /** O que a empresa faz, em uma frase. */
   about: Text;
@@ -23,7 +21,6 @@ export interface Project {
   summary: Text;
   steps: Text[];
   tools: string[];
-  code?: string;
 }
 
 const same = (text: string): Text => ({ pt: text, en: text });
@@ -42,9 +39,13 @@ export const UI = {
   work: { pt: 'Trabalho', en: 'Work' },
   projects: { pt: 'Projetos', en: 'Projects' },
   contact: { pt: 'Contato', en: 'Contact' },
-  role: {
-    pt: 'Engenheiro de software. Desenvolvo sistemas e cuido da infraestrutura e do acesso a eles, da modelagem à produção.',
-    en: 'Software engineer. I build systems and take care of their infrastructure and access, from data modeling to production.',
+  statement: {
+    pt: 'Desenvolvo sistemas, coloco em produção e cuido de quem pode acessá-los.',
+    en: 'I build systems, put them in production and look after who can access them.',
+  },
+  background: {
+    pt: 'Engenheiro de software. Já trabalhei com mercado financeiro, sistemas IoT e pesquisa em inteligência artificial.',
+    en: 'Software engineer. I have worked in the financial market, IoT systems and artificial intelligence research.',
   },
   workTitle: { pt: 'No que já trabalhei', en: 'What I have worked on' },
   pick: {
@@ -52,12 +53,10 @@ export const UI = {
     en: 'Pick a tool to mark where it was used.',
   },
   now: { pt: 'hoje', en: 'now' },
-  code: { pt: 'Ver o código', en: 'See the code' },
 } satisfies Record<string, Text>;
 
 export const JOBS: Job[] = [
   {
-    field: { pt: 'Mercado financeiro', en: 'Financial market' },
     company: 'B3',
     about: {
       pt: 'Opera a infraestrutura do mercado financeiro brasileiro.',
@@ -75,7 +74,6 @@ export const JOBS: Job[] = [
     tools: ['Java', 'PL/SQL', 'Oracle', 'Orquestração de agentes', 'MCP'],
   },
   {
-    field: { pt: 'IoT para tratamento de água', en: 'IoT for water treatment' },
     company: 'Augen Engenharia',
     about: {
       pt: 'Automatiza o tratamento de água com sensores e software.',
@@ -97,7 +95,6 @@ export const JOBS: Job[] = [
     tools: ['Python', 'PHP', 'Laravel', 'PostgreSQL', 'AWS', 'Docker', 'IoT'],
   },
   {
-    field: { pt: 'Pesquisa em linguagem natural', en: 'Natural language research' },
     company: 'Hub de Inovação em IA, UFPel',
     about: {
       pt: 'Aproxima a universidade de empresas que trabalham com inteligência artificial.',
@@ -114,7 +111,6 @@ export const JOBS: Job[] = [
     tools: ['LLM', 'RAG', 'NLP'],
   },
   {
-    field: { pt: 'Sistema de gestão em Java', en: 'Management system in Java' },
     company: 'Mertins Tecnologias',
     about: {
       pt: 'Desenvolve o sistema de gestão interna de uma associação de criadores.',
@@ -141,7 +137,6 @@ export const PROJECTS: Project[] = [
     },
     steps: [{ pt: 'Raio-X', en: 'X-ray' }, { pt: 'Servidor Orthanc', en: 'Orthanc server' }, same('API'), { pt: 'Modelo', en: 'Model' }, { pt: 'Tela', en: 'Screen' }],
     tools: ['Python', 'FastAPI', 'PyTorch', 'React', 'Docker'],
-    // Incluir `code` quando a versão limpa do repositório estiver no ar
   },
   {
     name: { pt: 'Analisador de dependência para português', en: 'Dependency parser for Portuguese' },
@@ -151,7 +146,6 @@ export const PROJECTS: Project[] = [
     },
     steps: [same('Bosque'), same('BERTimbau'), same('LAL-Parser'), { pt: 'Árvore da frase', en: 'Sentence tree' }],
     tools: ['Python', 'PyTorch', 'NLP'],
-    code: 'https://github.com/LeoMarotta/LAL-Parser-PT',
   },
 ];
 

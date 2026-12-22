@@ -13,9 +13,6 @@ import { ToolList } from './tool-list';
         <article [class.off]="state.tool() && !state.uses(project.tools)">
           <div>
             <h3>{{ state.t(project.name) }}</h3>
-            @if (project.code) {
-              <p class="code"><a [href]="project.code">{{ state.t(ui.code) }}</a></p>
-            }
           </div>
           <div>
             <p class="big">{{ state.t(project.summary) }}</p>

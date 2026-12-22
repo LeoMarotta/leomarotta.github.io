@@ -10,4 +10,4 @@ npm run deploy   # compila e publica no branch gh-pages
 ```
 
 Todos os textos, datas e projetos ficam em [`src/app/content.ts`](src/app/content.ts).
-Os períodos dos trabalhos e as contagens por ferramenta são calculados a partir desse arquivo.
+As contagens por ferramenta são calculadas a partir desse arquivo.

@@ -24,7 +24,7 @@ import { ToolList } from './tool-list';
       </div>
 
       @for (job of jobs; track job.start) {
-        <article [id]="job.start" [class.off]="state.tool() && !state.uses(job.tools)">
+        <article [class.off]="state.tool() && !state.uses(job.tools)">
           <div>
             <h3>{{ job.company }}</h3>
             <p class="about">{{ state.t(job.about) }}</p>
