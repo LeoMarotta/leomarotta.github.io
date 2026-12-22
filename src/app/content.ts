@@ -114,11 +114,11 @@ export const JOBS: Job[] = [
     tools: ['LLM', 'RAG', 'NLP'],
   },
   {
-    field: { pt: 'Aplicações em Java', en: 'Java applications' },
+    field: { pt: 'Sistema de gestão em Java', en: 'Management system in Java' },
     company: 'Mertins Tecnologias',
     about: {
-      pt: 'Desenvolve sistemas em Java com um framework próprio.',
-      en: 'Develops Java systems with its own framework.',
+      pt: 'Desenvolve o sistema de gestão interna de uma associação de criadores.',
+      en: 'Develops the internal management system of a breeders’ association.',
     },
     role: { pt: 'Estágio em desenvolvimento Java', en: 'Java development intern' },
     place: { pt: 'Remoto', en: 'Remote' },
