@@ -43,8 +43,8 @@ export const UI = {
   projects: { pt: 'Projetos', en: 'Projects' },
   contact: { pt: 'Contato', en: 'Contact' },
   role: {
-    pt: 'Engenheiro de software back-end em São Paulo. Trabalho com regras de negócio, bancos de dados, integrações e nuvem, da modelagem ao sistema em produção.',
-    en: 'Back-end software engineer in São Paulo. I work with business rules, databases, integrations and the cloud, from data modeling to systems in production.',
+    pt: 'Engenheiro de software. Desenvolvo sistemas e cuido da infraestrutura e do acesso a eles, da modelagem à produção.',
+    en: 'Software engineer. I build systems and take care of their infrastructure and access, from data modeling to production.',
   },
   workTitle: { pt: 'No que já trabalhei', en: 'What I have worked on' },
   pick: {
@@ -64,7 +64,7 @@ export const JOBS: Job[] = [
       en: 'Runs the infrastructure of the Brazilian financial market.',
     },
     role: { pt: 'Analista de Engenharia de Software', en: 'Software Engineering Analyst' },
-    place: { pt: 'São Paulo, híbrido', en: 'São Paulo, hybrid' },
+    place: { pt: 'Híbrido', en: 'Hybrid' },
     start: '2026-07',
     tasks: [
       { pt: 'Desenvolvo em Java as regras de uma plataforma de registro de instrumentos de crédito.', en: 'I develop the business rules, in Java, of a platform that registers credit instruments.' },
