@@ -18,7 +18,7 @@ import { buildTimeline } from './timeline';
         </div>
         @for (job of jobs; track job.start) {
           <a [href]="'#' + job.start">
-            <span>{{ state.t(job.title) }}</span>
+            <span>{{ state.t(job.field) }}</span>
             <span class="track" aria-hidden="true">
               <i [style.left.%]="timeline.bars[$index].left" [style.width.%]="timeline.bars[$index].width"></i>
             </span>

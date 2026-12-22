@@ -4,8 +4,8 @@ export type Lang = 'pt' | 'en';
 export type Text = Record<Lang, string>;
 
 export interface Job {
-  /** O trabalho em si, usado como título. A empresa vem como detalhe. */
-  title: Text;
+  /** Área do trabalho, usada no mapa da abertura. */
+  field: Text;
   company: string;
   role: Text;
   place: Text;
@@ -51,7 +51,7 @@ export const UI = {
 
 export const JOBS: Job[] = [
   {
-    title: { pt: 'Registro de crédito', en: 'Credit registration' },
+    field: { pt: 'Mercado financeiro', en: 'Financial market' },
     company: 'B3',
     role: { pt: 'Analista de Engenharia de Software', en: 'Software Engineering Analyst' },
     place: { pt: 'São Paulo, híbrido', en: 'São Paulo, hybrid' },
@@ -65,35 +65,25 @@ export const JOBS: Job[] = [
     tools: ['Java', 'PL/SQL', 'Oracle'],
   },
   {
-    title: { pt: 'Sistema de precificação', en: 'Pricing system' },
+    field: { pt: 'IoT para tratamento de água', en: 'IoT for water treatment' },
     company: 'Augen Engenharia',
-    role: { pt: 'Desenvolvedor back-end e DevOps', en: 'Back-end and DevOps developer' },
-    place: { pt: 'Remoto', en: 'Remote' },
-    start: '2025-09',
-    end: '2026-07',
-    tasks: [
-      { pt: 'Criei do zero um sistema de precificação, da modelagem do banco à produção na AWS.', en: 'Built a pricing system from scratch, from database modeling to production on AWS.' },
-      { pt: 'Reforcei a segurança da nuvem com políticas de acesso e redes VPC e analisei custos.', en: 'Strengthened cloud security with access policies and VPC networking, and analyzed costs.' },
-      { pt: 'Evoluí a plataforma principal para receber um volume crescente de dados de IoT.', en: 'Evolved the core platform to take in a growing volume of IoT data.' },
-    ],
-    tools: ['PHP', 'Laravel', 'PostgreSQL', 'AWS'],
-  },
-  {
-    title: { pt: 'Mensagens de dispositivos IoT', en: 'IoT device messages' },
-    company: 'Augen Engenharia',
-    role: { pt: 'Estágio em back-end', en: 'Back-end intern' },
+    role: {
+      pt: 'Desenvolvedor back-end e DevOps, estagiário até setembro de 2025',
+      en: 'Back-end and DevOps developer, intern until September 2025',
+    },
     place: { pt: 'Remoto', en: 'Remote' },
     start: '2025-01',
-    end: '2025-09',
+    end: '2026-07',
     tasks: [
-      { pt: 'Construí um fluxo orientado a eventos para processar mensagens de dispositivos IoT.', en: 'Built an event-driven flow to process messages from IoT devices.' },
-      { pt: 'Padronizei os ambientes de desenvolvimento e produção.', en: 'Standardized development and production environments.' },
-      { pt: 'Reestruturei o deploy de uma aplicação crítica, com acesso por VPN e CDN.', en: 'Restructured the deployment of a critical application, with VPN access and a CDN.' },
+      { pt: 'Trabalhei no back-end de um sistema que recebe mensagens de dispositivos IoT de tratamento de água, com um fluxo orientado a eventos.', en: 'Worked on the back end of a system that receives messages from water treatment IoT devices, with an event-driven flow.' },
+      { pt: 'Cuidei do DevOps de vários sistemas: ambientes, deploy e infraestrutura na AWS.', en: 'Handled DevOps for several systems: environments, deployment and AWS infrastructure.' },
+      { pt: 'Reforcei a segurança da nuvem com políticas de acesso, VPN e redes VPC, e analisei custos.', en: 'Strengthened cloud security with access policies, VPN and VPC networking, and analyzed costs.' },
+      { pt: 'Também criei um sistema de precificação, da modelagem do banco à produção.', en: 'Also built a pricing system, from database modeling to production.' },
     ],
-    tools: ['Python', 'PHP', 'Laravel', 'AWS', 'Docker'],
+    tools: ['Python', 'PHP', 'Laravel', 'PostgreSQL', 'AWS', 'Docker'],
   },
   {
-    title: { pt: 'Pesquisa em linguagem natural', en: 'Natural language research' },
+    field: { pt: 'Pesquisa em linguagem natural', en: 'Natural language research' },
     company: 'Hub de Inovação em IA, UFPel',
     role: { pt: 'Pesquisa voluntária', en: 'Volunteer research' },
     place: { pt: 'Pelotas', en: 'Pelotas, Brazil' },
@@ -106,7 +96,7 @@ export const JOBS: Job[] = [
     tools: ['RAG', 'NLP'],
   },
   {
-    title: { pt: 'Aplicações em Java', en: 'Java applications' },
+    field: { pt: 'Aplicações em Java', en: 'Java applications' },
     company: 'Mertins Tecnologias',
     role: { pt: 'Estágio em desenvolvimento Java', en: 'Java development intern' },
     place: { pt: 'Remoto', en: 'Remote' },

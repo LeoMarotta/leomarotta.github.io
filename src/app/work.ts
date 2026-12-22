@@ -26,8 +26,8 @@ import { ToolList } from './tool-list';
       @for (job of jobs; track job.start) {
         <article [id]="job.start" [class.off]="state.tool() && !state.uses(job.tools)">
           <div>
-            <h3>{{ state.t(job.title) }}</h3>
-            <p>{{ state.t(job.role) }}, {{ job.company }}</p>
+            <h3>{{ job.company }}</h3>
+            <p>{{ state.t(job.role) }}</p>
             <p class="meta">{{ month(job.start) }} – {{ job.end ? month(job.end) : state.t(ui.now) }}<br />{{ state.t(job.place) }}</p>
           </div>
           <div>
